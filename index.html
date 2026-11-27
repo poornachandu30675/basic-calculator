@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Budget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Pocket Budget</h1>
+    <label class="month">Month
+      <input type="month" id="month">
+    </label>
+  </header>
+
+  <main class="layout">
+    <!-- Calculator -->
+    <section class="calc" aria-label="Calculator">
+      <div class="screen">
+        <div id="expr" class="expr" aria-hidden="true"></div>
+        <output id="display" class="display">0</output>
+      </div>
+      <div class="keys">
+        <button data-k="clear" class="fn">C</button>
+        <button data-k="back" class="fn" aria-label="Backspace">&#9003;</button>
+        <button data-k="pct" class="fn">%</button>
+        <button data-k="/" class="op" aria-label="Divide">&divide;</button>
+
+        <button data-k="7">7</button>
+        <button data-k="8">8</button>
+        <button data-k="9">9</button>
+        <button data-k="*" class="op" aria-label="Multiply">&times;</button>
+
+        <button data-k="4">4</button>
+        <button data-k="5">5</button>
+        <button data-k="6">6</button>
+        <button data-k="-" class="op" aria-label="Subtract">&minus;</button>
+
+        <button data-k="1">1</button>
+        <button data-k="2">2</button>
+        <button data-k="3">3</button>
+        <button data-k="+" class="op" aria-label="Add">+</button>
+
+        <button data-k="neg" class="fn" aria-label="Change sign">&plusmn;</button>
+        <button data-k="0">0</button>
+        <button data-k="dot">.</button>
+        <button data-k="eq" class="eq" aria-label="Equals">=</button>
+      </div>
+      <button id="useAmount" class="use" type="button">Use result as expense amount</button>
+    </section>
+
+    <!-- Budget -->
+    <section class="budget" aria-label="Monthly budget">
+      <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+      <div class="stats">
+        <div><span class="label">Budget</span><strong id="sBudget">-</strong></div>
+        <div><span class="label">Spent</span><strong id="sSpent">-</strong></div>
+        <div><span class="label" id="sLeftLabel">Left</span><strong id="sLeft">-</strong></div>
+      </div>
+
+      <div class="meter" aria-hidden="true">
+        <div class="fill" id="fill"></div>
+        <div class="tick" id="tick"></div>
+      </div>
+
+      <form id="budgetForm" class="row settings">
+        <label>Monthly budget
+          <input type="number" id="budgetInput" min="0" step="0.01" placeholder="e.g. 1500" required>
+        </label>
+        <label>Alert at (%)
+          <input type="number" id="thresholdInput" min="1" max="99" step="1" value="80">
+        </label>
+        <label>Currency
+          <select id="currency">
+            <option>$</option><option>&#8377;</option><option>&euro;</option>
+            <option>&pound;</option><option>&yen;</option>
+          </select>
+        </label>
+        <button type="submit">Save budget</button>
+      </form>
+
+      <label class="check">
+        <input type="checkbox" id="desktopAlerts"> Also send desktop notifications
+      </label>
+
+      <h2>Add expense</h2>
+      <form id="expenseForm" class="row expense">
+        <label>What for
+          <input type="text" id="desc" maxlength="60" placeholder="Groceries">
+        </label>
+        <label>Category
+          <select id="cat">
+            <option>Food</option><option>Rent</option><option>Transport</option>
+            <option>Bills</option><option>Fun</option><option>Health</option><option>Other</option>
+          </select>
+        </label>
+        <label>Amount
+          <input type="number" id="amount" min="0.01" step="0.01" required>
+        </label>
+        <label>Date
+          <input type="date" id="date" required>
+        </label>
+        <button type="submit">Add expense</button>
+      </form>
+
+      <h2>This month</h2>
+      <div id="cats" class="cats"></div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty">No expenses yet. Type an amount above or use the calculator.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
